@@ -25,7 +25,13 @@ var server = http.createServer(app);
  * Listen on provided port, on all network interfaces.
  */
 
-server.listen(port);
+require('../app_server/models/db').ready
+  .then(() => server.listen(port))
+  .catch(async error => {
+    console.error('Unable to start Travlr: ' + error.message);
+    await require('mongoose').disconnect();
+    process.exit(1);
+  });
 server.on('error', onError);
 server.on('listening', onListening);
 

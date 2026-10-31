@@ -1,0 +1,114 @@
+COMMAND: node app_server/models/seed.js
+EXIT: 0
+Seeded 3 trips into travlr.trips.
+Mongoose connected to database travlr
+Mongoose disconnected
+
+
+COMMAND: node scripts/verify-database.js
+EXIT: 0
+{
+  "result": "PASS",
+  "database": "travlr",
+  "collection": "trips",
+  "count": 3,
+  "codes": [
+    "CLAR210621",
+    "DAWR210315",
+    "GALR210214"
+  ],
+  "checks": [
+    "All seed fields match",
+    "BSON Date and ObjectId types",
+    "Required schema validation",
+    "JSON serialization and ISO dates",
+    "code and name indexes"
+  ],
+  "types": [
+    {
+      "_id": "6ae65728dec66879bdd08ec4",
+      "code": "GALR210214",
+      "startType": "date",
+      "priceType": "string"
+    },
+    {
+      "_id": "6ae65728dec66879bdd08ec5",
+      "code": "DAWR210315",
+      "startType": "date",
+      "priceType": "string"
+    },
+    {
+      "_id": "6ae65728dec66879bdd08ec6",
+      "code": "CLAR210621",
+      "startType": "date",
+      "priceType": "string"
+    }
+  ]
+}
+Mongoose connected to database travlr
+Mongoose disconnected
+
+
+COMMAND: node app_server/models/seed.js
+EXIT: 1
+Seeding failed: trips validation failed: code: Path `code` is required.
+Mongoose connected to database travlr
+Mongoose disconnected
+
+
+COMMAND: node scripts/verify-database.js
+EXIT: 0
+{
+  "result": "PASS",
+  "database": "travlr",
+  "collection": "trips",
+  "count": 3,
+  "codes": [
+    "CLAR210621",
+    "DAWR210315",
+    "GALR210214"
+  ],
+  "checks": [
+    "All seed fields match",
+    "BSON Date and ObjectId types",
+    "Required schema validation",
+    "JSON serialization and ISO dates",
+    "code and name indexes"
+  ],
+  "types": [
+    {
+      "_id": "6ae65728dec66879bdd08ec4",
+      "code": "GALR210214",
+      "startType": "date",
+      "priceType": "string"
+    },
+    {
+      "_id": "6ae65728dec66879bdd08ec5",
+      "code": "DAWR210315",
+      "startType": "date",
+      "priceType": "string"
+    },
+    {
+      "_id": "6ae65728dec66879bdd08ec6",
+      "code": "CLAR210621",
+      "startType": "date",
+      "priceType": "string"
+    }
+  ]
+}
+Mongoose connected to database travlr
+Mongoose disconnected
+
+
+COMMAND: node app_server/models/readTrips.js
+EXIT: 1
+Mongoose disconnected
+Trip retrieval failed: connect ECONNREFUSED 127.0.0.1:27099
+Mongoose connection error: connect ECONNREFUSED 127.0.0.1:27099
+
+
+COMMAND: node bin/www
+EXIT: 1
+Mongoose disconnected
+Unable to start Travlr: connect ECONNREFUSED 127.0.0.1:27099
+Mongoose connection error: connect ECONNREFUSED 127.0.0.1:27099

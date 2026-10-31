@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { test } = require('node:test');
+const { test, after } = require('node:test');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const os = require('node:os');
@@ -7,6 +7,11 @@ const { spawn } = require('node:child_process');
 const { once } = require('node:events');
 const hbs = require('hbs');
 const app = require('../app');
+after(async () => {
+  const db = require('../app_server/models/db');
+  await db.ready;
+  await db.disconnect();
+});
 
 const root = path.resolve(__dirname, '..');
 const siteList = html => html.match(/<ul id="sites">([\s\S]*?)<\/ul>/)[1];

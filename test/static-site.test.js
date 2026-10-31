@@ -19,6 +19,9 @@ after(async () => {
   await new Promise((resolve, reject) => {
     server.close(error => error ? reject(error) : resolve());
   });
+  const db = require('../app_server/models/db');
+  await db.ready;
+  await db.disconnect();
 });
 
 test('the seven original HTML pages remain available', async () => {

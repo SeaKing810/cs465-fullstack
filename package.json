@@ -4,7 +4,10 @@
   "private": true,
   "scripts": {
     "start": "node ./bin/www",
-    "test": "node --test"
+    "test": "node --test",
+    "seed": "node ./app_server/models/seed.js",
+    "trips:json": "node ./app_server/models/readTrips.js",
+    "verify:db": "node ./scripts/verify-database.js"
   },
   "dependencies": {
     "cookie-parser": "1.4.7",
@@ -12,9 +15,10 @@
     "express": "4.22.3",
     "hbs": "4.4.0",
     "http-errors": "2.0.1",
+    "mongoose": "9.11.4",
     "morgan": "1.12.1"
   },
-  "description": "Travlr Getaways JSON-driven Handlebars templates for CS 465 Module Three.",
+  "description": "Travlr Getaways MongoDB models, validation, and database seeding for CS 465 Module Four.",
   "engines": {
     "node": ">=22"
   }

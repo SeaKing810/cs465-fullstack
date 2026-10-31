@@ -1,47 +1,82 @@
-# Travlr Getaways - Module Three
+# Travlr Getaways - Module Four
 
-Sean McKenna | CS 465 | Assignment 3-1 Static HTML to Templates with JSON
+CS 465: Full Stack Development I
 
-The Travel page now renders trip records from `data/trips.json` through an Express controller and a Handlebars loop. It retains the supplied Travlr layout, images, header, footer, and navigation.
+This iteration adds a MongoDB database connection, a validated Mongoose trip model,
+and a repeatable seed script. The existing Express routes, Handlebars views, shared
+partials, and static assets from Module Three are preserved.
 
-## Run
+## Run the project
 
-Use Node.js 22 or later. Extract `travlr.zip`, open the `travlr` folder, and run:
+Use Node.js 22.12 or later and a running local MongoDB server.
 
 ```sh
 npm ci
+npm run seed
 npm start
 ```
 
-Visit `http://localhost:3000/` and `http://localhost:3000/travel`. Stop with Ctrl+C. Set `PORT` if port 3000 is occupied.
+Open http://localhost:3000 and http://localhost:3000/travel.
+The default database is `mongodb://127.0.0.1:27017/travlr`.
+Set `DB_HOST` to a different host and port, or set `MONGODB_URI` to a complete
+connection string. Keep credentials in the environment, outside source control.
 
-## Module Three changes
+`npm run seed` replaces the development `trips` collection with the fixtures in
+`data/trips.json`. It validates the full input before deleting existing trips.
+The dates and prices are fictional examples retained from the course guide.
+Do not run the seed command against a database containing records you need to keep.
 
-- `data/trips.json` contains the three supplied trips with `name`, `image`, and `description` fields. Each description begins with the trip name, as required by the guide, so it can be distinguished from the original static page.
-- `app_server/controllers/travel.js` reads and parses the JSON with Node's filesystem module and passes `trips` to `res.render`. The path is resolved from the controller's directory, so launch location does not affect data loading.
-- `app_server/views/travel.hbs` uses `{{#each trips}}` and the current record's properties instead of three hardcoded list entries. Header and footer remain shared partials.
-- The controller loads the small development fixture once when the server starts. Restart after editing JSON. Later modules replace this fixture with MongoDB and the API.
+## Module Four files
 
-Request flow: `/travel` -> Travel router -> Travel controller -> parsed trip data -> HBS view and shared layout -> HTML response. The browser receives rendered HTML. The JSON fixture supplies the data at this milestone; no database model is needed yet.
+| File | Purpose |
+| --- | --- |
+| `app_server/models/db.js` | Shared Mongoose connection, five-second connection timeout, error events, and graceful shutdown. |
+| `app_server/models/travlr.js` | Required trip fields, Date conversion, price validation, and indexes on code and name. |
+| `app_server/models/seed.js` | Reads JSON, validates records, replaces the development collection, inserts with Mongoose, and closes the connection. |
+| `data/trips.json` | Three complete sample trips, including the five fields introduced in Module Four. |
+| `app_server/models/readTrips.js` | Queries MongoDB using Mongoose and returns plain objects that serialize to JSON. |
+| `scripts/verify-database.js` | Compares stored data to the seed file, checks BSON field types and indexes, and verifies JSON output. |
 
-The course guide stores paragraph markup in `description`, so the template uses triple braces for this trusted local fixture. Names and image attributes use ordinary escaped expressions. Do not insert untrusted HTML into these descriptions; future administrator input must be validated and sanitized or represented as escaped text.
+The schema contains `code`, `name`, `length`, `start`, `resort`, `perPerson`,
+`image`, and `description`. All eight fields are required. `start` is a Date;
+other fields are strings, matching the guide. The collection is `travlr.trips`.
 
-The original `/travel.html` remains available for comparison. Normal Travel navigation points to `/travel`. Rooms, Meals, News, About, and Contact remain static as allowed by the Module Three guide. The future Angular administration application, authentication, reservations, and database are outside this milestone's implementation.
+The application loads the connection module at startup and waits for the connection
+before listening. Database commands report failures and exit with a nonzero status.
+SIGINT, SIGTERM, and the nodemon restart signal close the database connection first.
 
-## Verify
+As in the Module Four guide, `/travel` still renders the JSON prototype from Module
+Three. Module Five introduces the REST endpoints and connects the customer view to
+those endpoints. This submission demonstrates database retrieval now through
+`readTrips.js` without changing that course sequence.
+
+## Verify the work
 
 ```sh
 npm test
+npm run verify:db
+node app_server/models/readTrips.js
 ```
 
-Seven checks cover the original pages; controller routing and active navigation; shared partials and one complete HTML document; links, CSS, and images; the 404 page; all three JSON trip records and paragraph rendering; and a data-only change that updates a trip and adds a fourth trip in an isolated copy. The last check launches the app from another directory and verifies that no template change is needed.
+The final command writes only the JSON array to standard output; connection
+messages use standard error. To save the JSON response:
 
-For a browser check, compare `/travel.html` with `/travel`: each description on the dynamic page begins with its trip name. To experiment, change a description or add a record in `data/trips.json`, restart the server, and refresh `/travel`.
+```sh
+node app_server/models/readTrips.js > trips-from-mongodb.json
+```
 
-## Sources and version control
+In MongoDB Compass, connect to `mongodb://127.0.0.1:27017/`, expand `travlr`,
+and open `trips`. An empty filter should show three documents. Inspect the eight
+fields, the Date type on `start`, and the `code_1` and `name_1` indexes.
 
-- Southern New Hampshire University. *CS 465 Full Stack Guide*, Module 3, pages 89-94, revised December 31, 2024.
-- Southern New Hampshire University. *Transcript for Templates* and the supplied Travlr site and wireframe.
-- Holmes, S., & Harber, C. (2019). *Getting MEAN with Mongo, Express, Angular, and Node* (2nd ed.), sections 4.1-4.2. Manning.
+Evidence and the verification results are included in `evidence/`.
 
-Original template attribution is retained in the supplied assets. This iteration belongs to the `module3` branch, based on `module2`. The submission ZIP includes the runnable source, JSON, assets, tests, and dependency lockfile. It excludes `.git` and `node_modules`; restore dependencies with `npm ci`.
+## Course resources
+
+- SNHU, *CS 465 Full Stack Guide*, revised December 31, 2024, Module 4, pages 95-103.
+- Holmes, S., & Harber, C. (2019). *Getting MEAN with Mongo, Express, Angular, and Node* (2nd ed.), sections 5.1-5.4. Manning.
+- SNHU Module Four video transcripts: *Model*, *Database Operations*, and *Database Load*.
+- Mongoose documentation: https://mongoosejs.com/docs/index.html,
+  https://mongoosejs.com/docs/connections.html, and https://mongoosejs.com/docs/validation.html.
+
+The connection and shutdown logic uses current promise-based Mongoose methods.
