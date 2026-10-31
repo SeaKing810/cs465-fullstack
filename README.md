@@ -1,43 +1,68 @@
-# Travlr Getaways — Module One
+# Travlr Getaways - Module Two
 
-The customer-facing Travlr Getaways mockup is served by Node.js and Express. This is the static website shell for CS 465 Module One. The Express generator's Handlebars configuration, routes, and views are retained for subsequent modules.
+Sean McKenna | CS 465 | Assignment 2-1 MVC Routing
 
-## Run locally
+This iteration refactors the supplied Travlr Getaways website into Express routes, controllers, and Handlebars views. Home and Travel render on the server while retaining the supplied design, images, and content.
 
-Install Node.js LTS (Node 22 or later), then run these commands from the `travlr` folder:
+## Run
+
+Use Node.js 22 or later. From this folder:
 
 ```sh
 npm ci
 npm start
 ```
 
-Open **http://localhost:3000/**. Stop the server with **Ctrl+C**. Set the `PORT` environment variable if port 3000 is already in use.
+Open `http://localhost:3000/` and `http://localhost:3000/travel`. Stop with Ctrl+C. Set the `PORT` environment variable if another port is needed.
 
-## Project structure
+## MVC organization
 
-- `app.js`: Express middleware, static-file serving, routes, and error handling.
-- `bin/www`: HTTP server startup; port 3000 by default.
-- `public/*.html`: the seven supplied customer-facing pages.
-- `public/css/style.css`: the mockup stylesheet, at the path used by its HTML.
-- `public/images/`: the supplied image assets.
-- `routes/` and `views/`: the generated Express routes and Handlebars templates.
-- `test/static-site.test.js`: HTTP checks for the pages, assets, links, and missing-page behavior.
+```text
+app.js
+app_server/
+  controllers/
+    main.js
+    travel.js
+  routes/
+    index.js
+    travel.js
+    users.js
+  views/
+    index.hbs
+    travel.hbs
+    error.hbs
+    layouts/layout.hbs
+    partials/header.hbs
+    partials/footer.hbs
+bin/www
+public/
+  css/style.css
+  images/
+  *.html
+test/static-site.test.js
+```
 
-The mockup's layout and content are retained. Two home-page links were corrected to point to `travel.html` and `meals.html`, and malformed quotation marks in the Travel page's links were corrected. The generated Handlebars layout also points to `/css/style.css`.
+For `/travel`, `app.js` mounts `app_server/routes/travel.js`; the router calls the exported `travel` function in `app_server/controllers/travel.js`. The controller passes the page title and navigation state to `res.render('travel', ...)`. Handlebars combines the Travel view, registered header/footer partials, and shared layout into the HTML response. The `/` route follows the same pattern through `main.js` and `index.hbs`.
+
+The guide and video use `travel.js` for the controller described as the traveler controller in the rubric. `app.js` updates the route imports and views path, registers the partials directory, selects the layout in its new folder, and mounts the Travel router. Disabling static directory indexes allows `/` to reach its controller.
+
+Both views use `{{> header }}` and `{{> footer }}`. The layout uses `{{title}}` and `{{{body}}}`; partials use `{{#if}}` to highlight the current page. Travel links use `/travel` throughout the site. Root-relative asset and navigation paths also work from `/travel/`.
+
+The original HTML pages remain available as the Module Two guide demonstrates. Rooms, Meals, News, About, and Contact remain static at this stage. JSON trip data, database models, reservations, authentication, and the Angular administration application belong to later modules.
 
 ## Verify
 
 ```sh
 npm test
-npm audit
 ```
 
-The automated checks start a temporary local Express server and verify that every supplied page and asset is returned successfully, local HTML and CSS references resolve, and an unknown page returns HTTP 404. For a visual check, start the app and navigate among Home, Travel, Rooms, Meals, News, About, and Contact.
+The five automated checks exercise the seven original HTML pages; controller-rendered Home and Travel pages (including `/travel/`); rendered partials and active navigation; local links, stylesheets, and images; and the Handlebars 404 error response. They also check that generated pages contain one HTML document and no unresolved Handlebars directives.
 
-This module provides static pages. Reservations, account management, a database connection, and the Angular administration site are developed in later modules. Template form controls are part of the supplied mockup.
+## Sources and version control
 
-## Source and submission
+- SNHU, *CS 465 Full Stack Guide*, Module 2, pages 76-88, revised December 31, 2024.
+- SNHU, *Controllers and Routes* and *Handlebars* video transcripts.
+- Holmes and Harber, *Getting MEAN with Mongo, Express, Angular, and Node*, second edition, section 3.3 and chapter 4.
+- [Handlebars guide](https://handlebarsjs.com/guide/) and [partials documentation](https://handlebarsjs.com/guide/partials.html).
 
-The HTML, CSS, and images come from the SNHU-provided `travlr.zip` mockup. Original template attribution is retained. Work for this assignment is tracked on the `module1` branch.
-
-The submission ZIP contains the website source, `package.json`, and `package-lock.json`. Dependencies can be restored with `npm ci`; `node_modules` and Git metadata are excluded from the ZIP.
+The supplied HTML, CSS, and images originate from the course's `travlr.zip`; original template attribution is retained. This work is on the `module2` branch, based on `module1`. The submission archive includes source files and the dependency lockfile; `node_modules` and `.git` are excluded. Restore dependencies with `npm ci`.

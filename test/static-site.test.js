@@ -21,7 +21,7 @@ after(async () => {
   });
 });
 
-test('the home URL and all seven HTML pages serve the supplied static content', async () => {
+test('the seven original HTML pages remain available', async () => {
   const pages = ['index', 'travel', 'rooms', 'meals', 'news', 'about', 'contact'];
   for (const page of pages) {
     const response = await fetch(`${baseUrl}/${page}.html`);
@@ -29,9 +29,49 @@ test('the home URL and all seven HTML pages serve the supplied static content', 
     assert.match(response.headers.get('content-type'), /text\/html/);
     assert.equal(await response.text(), await fs.readFile(path.join(publicDir, `${page}.html`), 'utf8'));
   }
-  const home = await fetch(baseUrl);
-  assert.equal(home.status, 200);
-  assert.equal(await home.text(), await fs.readFile(path.join(publicDir, 'index.html'), 'utf8'));
+});
+
+test('home and travel render through controllers, a single layout, and shared partials', async () => {
+  for (const [url, title, active] of [
+    ['/', 'Travlr Getaways', 'Home'],
+    ['/travel', 'Travlr Getaways | Travel', 'Travel'],
+    ['/travel/', 'Travlr Getaways | Travel', 'Travel']
+  ]) {
+    const response = await fetch(baseUrl + url);
+    assert.equal(response.status, 200, url);
+    assert.match(response.headers.get('content-type'), /text\/html/);
+    const html = await response.text();
+    assert.ok(html.includes(`<title>${title}</title>`), `${url}: controller title`);
+    for (const tag of ['html', 'head', 'body']) {
+      assert.equal((html.match(new RegExp(`<${tag}(?:\\s|>)`, 'g')) || []).length, 1, `${url}: one ${tag}`);
+    }
+    assert.equal((html.match(/id="header"/g) || []).length, 1);
+    assert.equal((html.match(/id="footer"/g) || []).length, 1);
+    assert.doesNotMatch(html, /\{\{/, `${url}: all HBS directives rendered`);
+    const selected = html.match(/<li class="selected">\s*<a[^>]*>([^<]+)/);
+    assert.equal(selected && selected[1], active, `${url}: active header link`);
+    const footer = html.match(/<li class="active">\s*<a[^>]*>([^<]+)/);
+    assert.equal(footer && footer[1], active, `${url}: active footer link`);
+    if (url.startsWith('/travel')) {
+      for (const name of ['Gale Reef', 'Dawson’s Reef', 'Claire’s REEF']) {
+        assert.ok(html.includes(name), `${url}: ${name}`);
+      }
+      assert.doesNotMatch(html, /href="travel\.html"/);
+    }
+    for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const target = new URL(match[1], baseUrl + url);
+      if (target.origin !== baseUrl) continue;
+      assert.equal((await fetch(target)).status, 200, `${url} -> ${target.pathname}`);
+    }
+  }
+});
+
+test('every public page directs Travel navigation to the MVC route', async () => {
+  for (const page of ['index', 'travel', 'rooms', 'meals', 'news', 'about', 'contact']) {
+    const html = await (await fetch(`${baseUrl}/${page}.html`)).text();
+    assert.match(html, /href="\/travel">Travel<\/a>/, page);
+    assert.doesNotMatch(html, /href="travel\.html"/, page);
+  }
 });
 
 test('all local HTML references, CSS images, and supplied image files load', async () => {
@@ -62,8 +102,8 @@ test('all local HTML references, CSS images, and supplied image files load', asy
   }
 });
 
-test('an unknown page returns HTTP 404', async () => {
-  const response = await fetch(`${baseUrl}/missing-module-one-page.html`);
+test('an unknown page renders the HBS error view with HTTP 404', async () => {
+  const response = await fetch(`${baseUrl}/missing-module-two-page.html`);
   assert.equal(response.status, 404);
   assert.match(await response.text(), /Not Found/);
 });

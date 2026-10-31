@@ -14,7 +14,7 @@
     "http-errors": "2.0.1",
     "morgan": "1.12.1"
   },
-  "description": "Travlr Getaways static customer website for CS 465 Module One.",
+  "description": "Travlr Getaways MVC routing and Handlebars templates for CS 465 Module Two.",
   "engines": {
     "node": ">=22"
   }
