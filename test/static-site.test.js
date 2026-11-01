@@ -1,9 +1,10 @@
+process.env.JWT_SECRET = require('node:crypto').randomBytes(48).toString('hex');
 const assert = require('node:assert/strict');
 const { before, after, test } = require('node:test');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { once } = require('node:events');
-const databaseName = `travlr_m6_static_test_${process.pid}_${Date.now()}`;
+const databaseName = `travlr_m7_static_test_${process.pid}_${Date.now()}`;
 process.env.MONGODB_URI = `mongodb://${process.env.DB_HOST || '127.0.0.1:27017'}/${databaseName}`;
 const app = require('../app');
 

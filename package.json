@@ -7,19 +7,24 @@
     "test": "node --test test/*.test.js",
     "seed": "node ./app_api/models/seed.js",
     "trips:json": "node ./app_api/models/readTrips.js",
-    "verify:db": "node ./scripts/verify-database.js"
+    "verify:db": "node ./scripts/verify-database.js",
+    "setup": "node ./scripts/setup.js"
   },
   "dependencies": {
     "cookie-parser": "1.4.7",
     "debug": "4.4.3",
+    "dotenv": "^18.0.9",
     "express": "4.22.3",
     "hbs": "4.4.0",
     "http-errors": "2.0.1",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "9.11.4",
     "morgan": "1.12.1",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
     "sanitize-html": "2.18.1"
   },
-  "description": "Travlr Getaways Angular admin SPA and REST API for CS 465 Module Six.",
+  "description": "Travlr Getaways secured MEAN stack application for CS 465 Module Seven.",
   "engines": {
     "node": "^22.12.0 || ^24.0.0"
   }

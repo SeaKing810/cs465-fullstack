@@ -10,7 +10,7 @@
       <p class="mb-0"><strong>{{ trip.perPerson | currency:'USD':'symbol' }}</strong> per person</p>
     </div>
     <div class="card-text trip-description small" [innerHTML]="trip.description"></div>
-    <div class="d-flex gap-2 mt-auto pt-3">
+    <div *ngIf="auth.isLoggedIn()" class="d-flex gap-2 mt-auto pt-3">
       <a class="btn btn-primary btn-sm" [routerLink]="['/edit-trip', trip.code]">Edit Trip</a>
       <button class="btn btn-outline-danger btn-sm" type="button" (click)="deleteRequested.emit(trip)">Delete Trip</button>
     </div>

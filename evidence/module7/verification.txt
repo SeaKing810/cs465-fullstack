@@ -1,0 +1,40 @@
+CS 465 Module Seven verification — November 1, 2026
+
+AUTOMATED RESULTS
+31/31 backend tests passed against isolated MongoDB test databases.
+36/36 Angular tests passed in ChromeHeadless.
+Production Angular build passed with a nonfatal 500 kB warning (about 586 kB;
+1 MB error budget). Complete logs accompany this record.
+
+ACTUAL POSTMAN CHECKS
+01-postman-registration-201.png: synthetic user registration returned 201 + JWT.
+02-postman-login-401.png: incorrect password returned 401 and generic error.
+03-postman-login-200.png: correct password returned 200 + JWT.
+Screenshots show synthetic course credentials and short-lived local test tokens.
+The importable collection supplies repeatable authentication and CRUD requests;
+its full sequence is provided for reuse, separate from the manual checks above.
+
+ACTUAL CHROME CHECKS
+04-admin-logged-out.jpg: public trip listing; management controls absent.
+Direct /add-trip visit redirected to /login?returnUrl=%2Fadd-trip.
+05-browser-login-rejected.jpg: wrong password retained login and showed error.
+Valid login navigated back to add-trip and displayed the mock administrator name.
+Created M7BROWSER at $899; listing showed successful addition and five trips.
+06-admin-edit-saved.jpg: changed name, description, and price to $949; save succeeded.
+07-customer-live-update.jpg: refreshed customer page displayed the saved name and
+  description without restarting the server.
+08-admin-delete-confirmed.jpg: deleting the temporary trip restored four records.
+Logout removed add/edit/delete controls and restored Log In.
+
+SCREENSHOT CAPTURE
+Browser captures omit the pointer. Postman evidence is cropped to the request
+and response region after moving the pointer outside that region. Screen contents
+were not altered.
+
+SECURITY COVERAGE
+Tests reject absent/malformed/expired/altered tokens, wrong issuer/audience,
+wrong algorithms, and tokens for removed users. POST/PUT/DELETE do not mutate
+records after authentication failure. Public GET stays available. Password hashes
+are salted, email normalization prevents duplicate accounts, and wrong/unknown
+credentials share a generic failure response. Client tests cover route protection,
+exact-origin token attachment, expiration, 401 logout, and conditional UI controls.

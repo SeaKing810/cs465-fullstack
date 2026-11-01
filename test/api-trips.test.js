@@ -1,3 +1,4 @@
+process.env.JWT_SECRET = require('node:crypto').randomBytes(48).toString('hex');
 const assert = require('node:assert/strict');
 const { test, before, after } = require('node:test');
 const { once } = require('node:events');
@@ -5,11 +6,13 @@ const http = require('node:http');
 const fixture = require('../data/trips.json');
 
 // All writes in this suite use a fresh, isolated test database.
-const databaseName = `travlr_m6_test_${process.pid}_${Date.now()}`;
+const databaseName = `travlr_m7_test_${process.pid}_${Date.now()}`;
 process.env.MONGODB_URI = `mongodb://${process.env.DB_HOST || '127.0.0.1:27017'}/${databaseName}`;
 const app = require('../app');
 const db = require('../app_api/models/db');
 const Trip = require('../app_api/models/travlr');
+const User = require('../app_api/models/user');
+let token;
 let server;
 let base;
 
@@ -17,6 +20,11 @@ before(async () => {
   await db.ready;
   await Trip.init();
   await Trip.insertMany(fixture);
+  await User.init();
+  const user = new User({email:'admin@example.test',name:'Test Administrator'});
+  await user.setPassword('Module7TestOnly!');
+  await user.save();
+  token = user.generateJWT();
   server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
   base = `http://127.0.0.1:${server.address().port}`;
@@ -143,7 +151,7 @@ test('a disconnected database produces HTTP 500 JSON instead of hanging', async 
 });
 
 const request = (method, path, body, headers = {}) => fetch(base + path, {
-  method, headers: { 'Content-Type': 'application/json', ...headers },
+  method, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...headers },
   ...(body === undefined ? {} : { body: JSON.stringify(body) })
 });
 const sample = () => ({ ...fixture[0], code: 'M6TEST', name: 'Module Six Test Reef',
@@ -217,10 +225,11 @@ test('CORS preflight allows local Angular GET, POST, PUT and DELETE', async () =
   for (const method of ['GET', 'POST', 'PUT', 'DELETE']) {
     const res = await fetch(base + '/api/trips/' + fixture[0].code, { method: 'OPTIONS', headers: {
       Origin: 'http://localhost:4200', 'Access-Control-Request-Method': method,
-      'Access-Control-Request-Headers': 'content-type'
+      'Access-Control-Request-Headers': 'content-type, authorization'
     }});
     assert.equal(res.status, 204);
     assert.equal(res.headers.get('access-control-allow-origin'), 'http://localhost:4200');
+    assert.match(res.headers.get('access-control-allow-headers'), /Authorization/);
     assert.ok(res.headers.get('access-control-allow-methods').includes(method));
   }
   const other = await fetch(base + '/api/trips', { headers: { Origin: 'https://unrelated.example' } });
@@ -230,7 +239,7 @@ test('CORS preflight allows local Angular GET, POST, PUT and DELETE', async () =
 test('form-encoded Postman data works and stored descriptions exclude unsafe markup', async () => {
   const data = { ...sample(), description: '<p>Safe <strong>reef</strong></p><script>alert(1)</script><img src=x onerror=alert(1)>' };
   const res = await fetch(base + '/api/trips', { method: 'POST', headers: {
-    'Content-Type': 'application/x-www-form-urlencoded'
+    'Content-Type': 'application/x-www-form-urlencoded', Authorization: `Bearer ${token}`
   }, body: new URLSearchParams(data) });
   assert.equal(res.status, 201);
   const created = await res.json();
@@ -246,4 +255,5 @@ test('malformed JSON returns 400 JSON with CORS headers', async () => {
   assert.equal(res.status, 400);
   assert.match(res.headers.get('content-type'), /application\/json/);
   assert.equal(res.headers.get('access-control-allow-origin'), 'http://localhost:4200');
+    assert.match(res.headers.get('access-control-allow-headers'), /Authorization/);
 });

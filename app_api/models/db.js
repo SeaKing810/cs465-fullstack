@@ -1,8 +1,9 @@
+require('dotenv').config({ quiet: true });
 const mongoose = require('mongoose');
 const readline = require('node:readline');
 
 const host = process.env.DB_HOST || '127.0.0.1:27017';
-const dbURI = process.env.MONGODB_URI || `mongodb://${host}/travlr_module6`;
+const dbURI = process.env.MONGODB_URI || `mongodb://${host}/travlr_module7`;
 
 // Keep diagnostic messages on stderr so retrieval scripts can output valid JSON.
 mongoose.connection.on('connected', () => {
@@ -16,6 +17,7 @@ mongoose.connection.on('disconnected', () => {
 });
 
 require('./travlr');
+require('./user');
 
 // Expose a promise so startup, seeding, and queries wait for the connection.
 mongoose.ready = mongoose.connect(dbURI, {

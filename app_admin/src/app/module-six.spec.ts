@@ -1,3 +1,4 @@
+import { AuthenticationService } from './services/authentication.service';
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, HttpErrorResponse } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
@@ -54,7 +55,7 @@ describe('TripDataService HTTP contracts', () => {
 });
 
 describe('Reusable trip card with mock data', () => {
-  beforeEach(() => TestBed.configureTestingModule({imports:[TripCardComponent],providers:[provideRouter([])]}));
+  beforeEach(() => TestBed.configureTestingModule({imports:[TripCardComponent],providers:[provideRouter([]),{provide:AuthenticationService,useValue:{isLoggedIn:()=>true}}]}));
   it('renders data, currency, UTC date, image and the trip-specific edit link', () => {
     const f=TestBed.createComponent(TripCardComponent); f.componentRef.setInput('trip',fixture()); f.detectChanges();
     const el:HTMLElement=f.nativeElement; expect(el.textContent).toContain(fixture().name); expect(el.textContent).toContain('Mar 14, 2027');
@@ -69,7 +70,7 @@ describe('Reusable trip card with mock data', () => {
 
 describe('Trip listing with a mocked data service', () => {
   let service:ReturnType<typeof mockService>;
-  beforeEach(() => { service=mockService(); TestBed.configureTestingModule({imports:[TripListingComponent],providers:[provideRouter([]),{provide:TripDataService,useValue:service}]}); });
+  beforeEach(() => { service=mockService(); TestBed.configureTestingModule({imports:[TripListingComponent],providers:[provideRouter([]),{provide:AuthenticationService,useValue:{isLoggedIn:()=>true}},{provide:TripDataService,useValue:service}]}); });
   it('creates one reusable card per returned trip', () => { const f=TestBed.createComponent(TripListingComponent); f.detectChanges(); expect(f.debugElement.queryAll(By.directive(TripCardComponent)).length).toBe(3); });
   it('displays an empty state', () => { service.getTrips.and.returnValue(of([])); const f=TestBed.createComponent(TripListingComponent); f.detectChanges(); expect(f.nativeElement.textContent).toContain('No trips are currently available'); });
   it('displays a connection error and retries', () => {
@@ -88,7 +89,7 @@ describe('Trip listing with a mocked data service', () => {
 });
 
 describe('Shared add/edit reactive form', () => {
-  beforeEach(() => TestBed.configureTestingModule({imports:[TripFormComponent],providers:[provideRouter([])]}));
+  beforeEach(() => TestBed.configureTestingModule({imports:[TripFormComponent],providers:[provideRouter([]),{provide:AuthenticationService,useValue:{isLoggedIn:()=>true}}]}));
   it('blocks empty forms and displays validation feedback', () => {
     const f=TestBed.createComponent(TripFormComponent); f.detectChanges(); const emit=spyOn(f.componentInstance.save,'emit'); f.nativeElement.querySelector('form').dispatchEvent(new Event('submit')); f.detectChanges();
     expect(emit).not.toHaveBeenCalled(); expect(f.nativeElement.textContent).toContain('Please correct'); expect(f.nativeElement.querySelectorAll('[aria-invalid="true"]').length).toBe(8);
@@ -115,7 +116,7 @@ describe('Shared add/edit reactive form', () => {
 describe('Add and edit request flows', () => {
   let service:ReturnType<typeof mockService>; let navigate:jasmine.Spy;
   beforeEach(() => {
-    service=mockService(); TestBed.configureTestingModule({imports:[AddTripComponent,EditTripComponent],providers:[provideRouter([]),{provide:TripDataService,useValue:service},{provide:ActivatedRoute,useValue:{paramMap:of(convertToParamMap({tripCode:'MOCK6'}))}}]});
+    service=mockService(); TestBed.configureTestingModule({imports:[AddTripComponent,EditTripComponent],providers:[provideRouter([]),{provide:AuthenticationService,useValue:{isLoggedIn:()=>true}},{provide:TripDataService,useValue:service},{provide:ActivatedRoute,useValue:{paramMap:of(convertToParamMap({tripCode:'MOCK6'}))}}]});
     navigate=spyOn(TestBed.inject(Router),'navigate').and.resolveTo(true);
   });
   it('adds a trip and navigates only after POST succeeds', () => {

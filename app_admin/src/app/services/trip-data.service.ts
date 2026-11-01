@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
+import { User } from '../models/user';
+import { AuthResponse } from '../models/auth-response';
 import { Trip } from '../models/trip';
 
 @Injectable({ providedIn: 'root' })
@@ -9,6 +11,12 @@ export class TripDataService {
   notice = '';
   highlightedCode = '';
   constructor(private http: HttpClient) {}
+  login(user: User, password: string): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>('http://localhost:3000/api/login', { email: user.email, password });
+  }
+  register(user: User, password: string): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>('http://localhost:3000/api/register', { ...user, password });
+  }
   getTrips(): Observable<Trip[]> {
     return this.http.get<Trip[]>(this.url).pipe(map(trips => trips.map(trip => new Trip(trip))));
   }

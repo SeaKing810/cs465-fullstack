@@ -1,3 +1,4 @@
+require('./app_api/config/security');
 const createError = require('http-errors');
 const express = require('express');
 const path = require('path');
@@ -5,6 +6,8 @@ const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 const handlebars = require('hbs');
 require('./app_api/models/db');
+const passport = require('passport');
+require('./app_api/config/passport');
 
 const indexRouter = require('./app_server/routes/index');
 const usersRouter = require('./app_server/routes/users');
@@ -26,17 +29,19 @@ app.use('/api', (req, res, next) => {
   if (['http://localhost:4200', 'http://127.0.0.1:4200'].includes(origin)) {
     res.set('Access-Control-Allow-Origin', origin);
     res.vary('Origin');
-    res.set('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+    res.set('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
     res.set('Access-Control-Allow-Methods', 'GET, HEAD, POST, PUT, DELETE, OPTIONS');
   }
   next();
 });
-app.use(express.json());
+app.disable('x-powered-by');
+app.use(express.json({ limit: '32kb' }));
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 // Let the home controller render / instead of serving public/index.html.
 app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 
+app.use(passport.initialize());
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/travel', travelRouter);

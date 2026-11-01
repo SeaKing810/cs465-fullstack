@@ -1,0 +1,65 @@
+
+> travlr-admin@0.0.0 test
+> ng test --watch=false --browsers=ChromeHeadless
+
+❯ Building...
+✔ Building...
+Initial chunk files           | Names                      |  Raw size
+chunk-DXE7S2RQ.js             | -                          |   2.36 MB | 
+polyfills.js                  | polyfills                  |   1.04 MB | 
+chunk-Q7X7SZM5.js             | -                          | 566.73 kB | 
+styles.css                    | styles                     | 277.46 kB | 
+jasmine-cleanup-1.js          | jasmine-cleanup-1          |  67.20 kB | 
+spec-app-module-six.spec.js   | spec-app-module-six.spec   |  24.25 kB | 
+test_main.js                  | test_main                  |  21.40 kB | 
+spec-app-module-seven.spec.js | spec-app-module-seven.spec |  13.05 kB | 
+chunk-EVSPGG2W.js             | -                          |   1.64 kB | 
+jasmine-cleanup-0.js          | jasmine-cleanup-0          | 519 bytes | 
+
+                              | Initial total              |   4.38 MB
+
+Application bundle generation complete. [1.100 seconds] - 2026-11-01T17:12:28.146Z
+
+01 11 2026 12:12:28.262:INFO [karma-server]: Karma v6.4.4 server started at http://localhost:9876/
+01 11 2026 12:12:28.263:INFO [launcher]: Launching browsers ChromeHeadless with concurrency unlimited
+01 11 2026 12:12:28.266:INFO [launcher]: Starting browser ChromeHeadless
+01 11 2026 12:12:31.744:INFO [Chrome Headless 156.0.0.0 (Mac OS 10.15.7)]: Connected on socket xYRgq1_cRS49_wTbAAAA with id 9258524
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 0 of 36 SUCCESS (0 secs / 0 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 1 of 36 SUCCESS (0 secs / 0.03 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 2 of 36 SUCCESS (0 secs / 0.032 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 3 of 36 SUCCESS (0 secs / 0.05 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 4 of 36 SUCCESS (0 secs / 0.054 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 5 of 36 SUCCESS (0 secs / 0.057 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 6 of 36 SUCCESS (0 secs / 0.058 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 7 of 36 SUCCESS (0 secs / 0.061 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 8 of 36 SUCCESS (0 secs / 0.084 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 9 of 36 SUCCESS (0 secs / 0.089 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 10 of 36 SUCCESS (0 secs / 0.092 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 11 of 36 SUCCESS (0 secs / 0.094 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 12 of 36 SUCCESS (0 secs / 0.096 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 13 of 36 SUCCESS (0 secs / 0.108 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 14 of 36 SUCCESS (0 secs / 0.11 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 15 of 36 SUCCESS (0 secs / 0.111 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 16 of 36 SUCCESS (0 secs / 0.112 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 17 of 36 SUCCESS (0 secs / 0.114 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 18 of 36 SUCCESS (0 secs / 0.115 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 19 of 36 SUCCESS (0 secs / 0.116 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 20 of 36 SUCCESS (0 secs / 0.116 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 21 of 36 SUCCESS (0 secs / 0.117 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 22 of 36 SUCCESS (0 secs / 0.117 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 23 of 36 SUCCESS (0 secs / 0.119 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 24 of 36 SUCCESS (0 secs / 0.12 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 25 of 36 SUCCESS (0 secs / 0.121 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 26 of 36 SUCCESS (0 secs / 0.121 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 27 of 36 SUCCESS (0 secs / 0.122 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 28 of 36 SUCCESS (0 secs / 0.122 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 29 of 36 SUCCESS (0 secs / 0.122 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 30 of 36 SUCCESS (0 secs / 0.123 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 31 of 36 SUCCESS (0 secs / 0.123 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 32 of 36 SUCCESS (0 secs / 0.128 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 33 of 36 SUCCESS (0 secs / 0.131 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 34 of 36 SUCCESS (0 secs / 0.132 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 35 of 36 SUCCESS (0 secs / 0.134 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 36 of 36 SUCCESS (0 secs / 0.136 secs)
+Chrome Headless 156.0.0.0 (Mac OS 10.15.7): Executed 36 of 36 SUCCESS (0.145 secs / 0.136 secs)
+TOTAL: 36 SUCCESS

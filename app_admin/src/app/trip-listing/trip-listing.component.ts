@@ -1,3 +1,4 @@
+import { AuthenticationService } from '../services/authentication.service';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -14,7 +15,7 @@ export class TripListingComponent implements OnInit {
   highlightedCode = '';
   pendingDelete: Trip | null = null;
   deleting = false;
-  constructor(private service: TripDataService) {}
+  constructor(private service: TripDataService, public auth: AuthenticationService) {}
   ngOnInit(): void {
     this.notice = this.service.notice;
     this.highlightedCode = this.service.highlightedCode;
@@ -30,7 +31,7 @@ export class TripListingComponent implements OnInit {
     });
   }
   confirmDelete(): void {
-    if (!this.pendingDelete || this.deleting) return;
+    if (!this.auth.isLoggedIn() || !this.pendingDelete || this.deleting) return;
     const trip = this.pendingDelete;
     this.deleting = true; this.error = '';
     this.service.deleteTrip(trip.code).subscribe({

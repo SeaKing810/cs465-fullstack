@@ -1,0 +1,324 @@
+
+> travlr@0.0.0 test
+> node --test test/*.test.js
+
+Mongoose connected to database travlr_m7_test_14690_1793552844554
+GET /api/trips 200 10.588 ms - 2331
+✔ GET collection returns the seeded MongoDB trips as JSON (386.290958ms)
+GET /api/trips/GALR210214 200 4.207 ms - 605
+GET /api/trips/DAWR210315 200 21.529 ms - 641
+GET /api/trips/CLAR210621 200 26.008 ms - 660
+GET /api/trips/HARB270314 200 20.272 ms - 428
+✔ GET each trip code returns only the matching trip (78.894708ms)
+GET /api/trips/NOTFOUND 404 3.538 ms - 29
+GET /api/trips/bad%20code 400 0.180 ms - 43
+GET /api/missing 404 2.610 ms - 37
+PATCH /api/trips 405 0.220 ms - 51
+POST /api/trips/GALR210214 405 0.138 ms - 51
+✔ missing trip, malformed code, unknown endpoint, and unsupported method return JSON errors (15.230958ms)
+GET /api/trips 200 2.720 ms - 2340
+GET /travel 200 21.299 ms - 4623
+✔ Travel reflects database changes immediately without changing trips.json or restarting (168.211042ms)
+GET /api/trips 200 17.573 ms - 2
+GET /api/trips 200 28.654 ms - 2
+GET /travel 200 34.013 ms - 2414
+✔ an empty collection returns 200 and the Travel page explains the empty state (115.297292ms)
+Travel lookup failed: Trip API did not return an array
+GET /travel 502 5.789 ms - 2451
+Travel lookup failed: Unexpected token 'i', "invalid-json" is not valid JSON
+GET /travel 502 12.371 ms - 2451
+Travel lookup failed: Trip API returned HTTP 500
+GET /travel 502 2.335 ms - 2451
+Travel lookup failed: fetch failed
+GET /travel 502 11.088 ms - 2451
+✔ Travel handles non-array JSON, invalid JSON, HTTP failure, and refused connections (54.115792ms)
+Mongoose disconnected
+GET /api/trips 500 1.287 ms - 42
+GET /api/trips/GALR210214 500 0.654 ms - 42
+Mongoose connected to database travlr_m7_test_14690_1793552844554
+✔ a disconnected database produces HTTP 500 JSON instead of hanging (35.95575ms)
+POST /api/trips 201 176.285 ms - 269
+GET /api/trips 200 55.004 ms - 2601
+GET /travel 200 62.180 ms - 4860
+GET /api/trips/M6TEST 200 8.258 ms - 271
+PUT /api/trips/M6TEST 200 36.795 ms - 272
+GET /api/trips/M6TEST 200 20.065 ms - 274
+GET /api/trips 200 15.987 ms - 2604
+GET /travel 200 38.580 ms - 4866
+DELETE /api/trips/M6TEST 204 23.404 ms - -
+GET /api/trips/M6TEST 404 2.029 ms - 29
+GET /api/trips 200 5.985 ms - 2331
+GET /travel 200 10.578 ms - 4605
+✔ POST, GET, PUT, DELETE persist the full lifecycle and update the customer site (423.091834ms)
+POST /api/trips 409 5.393 ms - 44
+✔ duplicate codes return 409 and never create a second document (9.453875ms)
+POST /api/trips 400 1.673 ms - 58
+PUT /api/trips/GALR210214 400 46.906 ms - 58
+POST /api/trips 400 7.737 ms - 60
+PUT /api/trips/GALR210214 400 24.274 ms - 60
+POST /api/trips 400 21.918 ms - 77
+PUT /api/trips/GALR210214 400 2.060 ms - 77
+POST /api/trips 400 0.982 ms - 41
+PUT /api/trips/GALR210214 400 1.162 ms - 41
+POST /api/trips 400 0.833 ms - 41
+PUT /api/trips/GALR210214 400 1.254 ms - 41
+POST /api/trips 400 1.391 ms - 63
+PUT /api/trips/GALR210214 400 0.811 ms - 63
+POST /api/trips 400 0.727 ms - 58
+PUT /api/trips/GALR210214 400 0.911 ms - 58
+POST /api/trips 400 0.862 ms - 59
+PUT /api/trips/GALR210214 400 1.239 ms - 59
+POST /api/trips 400 1.296 ms - 58
+PUT /api/trips/GALR210214 400 0.652 ms - 58
+✔ POST and PUT reject missing fields, invalid price/date/image, operators, and whitespace (133.129958ms)
+PUT /api/trips/M6TEST 404 1.922 ms - 29
+DELETE /api/trips/M6TEST 404 1.391 ms - 29
+PUT /api/trips/GALR210214 400 0.815 ms - 46
+DELETE /api/trips/bad%20code 400 0.948 ms - 43
+✔ missing targets and attempts to rename identifiers are rejected (6.934375ms)
+OPTIONS /api/trips/GALR210214 204 0.202 ms - -
+OPTIONS /api/trips/GALR210214 204 0.094 ms - -
+OPTIONS /api/trips/GALR210214 204 0.038 ms - -
+OPTIONS /api/trips/GALR210214 204 0.050 ms - -
+GET /api/trips 200 5.221 ms - 2331
+✔ CORS preflight allows local Angular GET, POST, PUT and DELETE (7.944166ms)
+POST /api/trips 201 5.625 ms - 276
+GET /api/trips 200 1.531 ms - 2608
+GET /travel 200 4.930 ms - 4867
+DELETE /api/trips/M6TEST 204 9.184 ms - -
+✔ form-encoded Postman data works and stored descriptions exclude unsafe markup (22.755875ms)
+POST /api/trips 400 0.561 ms - 83
+✔ malformed JSON returns 400 JSON with CORS headers (3.359542ms)
+Mongoose disconnected
+Mongoose connected to database travlr_m7_auth_test_14691_1793552844573
+POST /api/register 201 69.603 ms - 312
+✔ registration stores salt and hash, returns a one-hour signed JWT and never stores plaintext (369.57975ms)
+POST /api/register 409 106.150 ms - 47
+✔ duplicate normalized email is rejected without creating another user (409.184334ms)
+POST /api/register 400 0.230 ms - 82
+POST /api/register 400 0.455 ms - 82
+POST /api/register 400 0.220 ms - 82
+POST /api/register 400 0.796 ms - 82
+POST /api/register 400 0.179 ms - 82
+POST /api/register 400 0.146 ms - 82
+✔ registration rejects missing, oversized, malformed and object-valued input (14.818167ms)
+POST /api/login 200 113.496 ms - 312
+✔ login succeeds with normalized email and form-encoded data (117.545583ms)
+POST /api/login 401 86.376 ms - 45
+POST /api/login 401 30.378 ms - 45
+POST /api/login 400 0.421 ms - 54
+POST /api/login 400 0.377 ms - 54
+POST /api/login 400 0.304 ms - 54
+✔ wrong password and unknown account receive the same 401; malformed credentials receive 400 (126.578708ms)
+POST /api/trips 401 0.454 ms - 58
+PUT /api/trips/GALR210214 401 0.598 ms - 58
+DELETE /api/trips/GALR210214 401 0.348 ms - 58
+POST /api/trips 401 0.151 ms - 58
+PUT /api/trips/GALR210214 401 0.145 ms - 58
+DELETE /api/trips/GALR210214 401 0.395 ms - 58
+POST /api/trips 401 0.327 ms - 58
+PUT /api/trips/GALR210214 401 0.132 ms - 58
+DELETE /api/trips/GALR210214 401 0.350 ms - 58
+POST /api/trips 401 0.632 ms - 58
+PUT /api/trips/GALR210214 401 0.469 ms - 58
+DELETE /api/trips/GALR210214 401 0.147 ms - 58
+POST /api/trips 401 0.436 ms - 58
+PUT /api/trips/GALR210214 401 0.600 ms - 58
+DELETE /api/trips/GALR210214 401 0.505 ms - 58
+POST /api/trips 401 0.260 ms - 58
+PUT /api/trips/GALR210214 401 0.219 ms - 58
+DELETE /api/trips/GALR210214 401 0.820 ms - 58
+POST /api/trips 401 0.803 ms - 58
+PUT /api/trips/GALR210214 401 0.213 ms - 58
+DELETE /api/trips/GALR210214 401 0.544 ms - 58
+POST /api/trips 401 0.612 ms - 58
+PUT /api/trips/GALR210214 401 0.933 ms - 58
+DELETE /api/trips/GALR210214 401 0.209 ms - 58
+POST /api/trips 401 0.203 ms - 58
+PUT /api/trips/GALR210214 401 0.248 ms - 58
+DELETE /api/trips/GALR210214 401 0.227 ms - 58
+POST /api/trips 401 0.119 ms - 58
+PUT /api/trips/GALR210214 401 0.490 ms - 58
+DELETE /api/trips/GALR210214 401 0.350 ms - 58
+✔ POST PUT and DELETE reject missing, malformed, tampered, expired, wrong-audience and unsigned tokens without mutations (65.058375ms)
+GET /api/trips 200 10.963 ms - 2331
+POST /api/trips 201 35.900 ms - 608
+✔ public reads remain available while authenticated writes persist (76.193334ms)
+DELETE /api/trips/M7AUTH 401 18.391 ms - 58
+✔ removing a user invalidates their otherwise-valid token (55.586208ms)
+✔ independent random salts produce different hashes for the same password (267.673ms)
+Mongoose disconnected
+Mongoose connected to database travlr_m7_static_test_14692_1793552844562
+GET /index.html 200 3.977 ms - 4182
+GET /travel.html 200 0.969 ms - 3931
+GET /rooms.html 200 0.441 ms - 3460
+GET /meals.html 200 0.370 ms - 3429
+GET /news.html 200 0.582 ms - 4698
+GET /about.html 200 1.178 ms - 4286
+GET /contact.html 200 0.805 ms - 3073
+✔ the seven original HTML pages remain available (313.168459ms)
+GET / 200 10.518 ms - 4345
+GET /css/style.css 200 1.176 ms - 10192
+GET / 200 4.280 ms - 4345
+GET /images/logo.png 200 2.476 ms - 10526
+GET / 200 2.516 ms - 4345
+GET /api/trips 200 6.853 ms - 2331
+GET /travel 200 12.137 ms - 4605
+GET /rooms.html 200 0.330 ms - 3460
+GET /meals.html 200 0.329 ms - 3429
+GET /news.html 200 0.481 ms - 4698
+GET /about.html 200 0.242 ms - 4286
+GET /contact.html 200 0.334 ms - 3073
+GET /images/sea-sound.jpg 200 0.454 ms - 55656
+GET /news.html 200 0.167 ms - 4698
+GET /news.html 200 0.352 ms - 4698
+GET / 200 0.899 ms - 4345
+GET /rooms.html 200 0.194 ms - 3460
+GET /images/rooms.png 200 0.571 ms - 48262
+GET /api/trips 200 1.526 ms - 2331
+GET /travel 200 3.704 ms - 4605
+GET /images/dive-site.png 200 0.755 ms - 58387
+GET /meals.html 200 0.336 ms - 3429
+GET /images/food.png 200 0.824 ms - 58849
+GET / 200 0.869 ms - 4345
+GET /api/trips 200 2.128 ms - 2331
+GET /travel 200 4.741 ms - 4605
+GET /rooms.html 200 8.493 ms - 3460
+GET /meals.html 200 0.267 ms - 3429
+GET /news.html 200 0.232 ms - 4698
+GET /about.html 200 0.394 ms - 4286
+GET /contact.html 200 0.331 ms - 3073
+GET /api/trips 200 4.327 ms - 2331
+GET /travel 200 8.360 ms - 4605
+GET /css/style.css 200 4.948 ms - 10192
+GET / 200 1.188 ms - 4345
+GET /images/logo.png 200 0.294 ms - 10526
+GET / 200 1.872 ms - 4345
+GET /api/trips 200 6.663 ms - 2331
+GET /travel 200 8.929 ms - 4605
+GET /rooms.html 200 2.085 ms - 3460
+GET /meals.html 200 1.362 ms - 3429
+GET /news.html 200 0.910 ms - 4698
+GET /about.html 200 1.171 ms - 4286
+GET /contact.html 200 0.975 ms - 3073
+GET /api/trips/GALR210214 200 14.500 ms - 605
+GET /images/reef1.jpg 200 0.551 ms - 46505
+GET /api/trips 200 12.253 ms - 2331
+GET /travel 200 16.728 ms - 4605
+GET /api/trips/DAWR210315 200 6.614 ms - 641
+GET /images/reef2.jpg 200 2.858 ms - 45070
+GET /api/trips 200 20.074 ms - 2331
+GET /travel 200 23.326 ms - 4605
+GET /api/trips/CLAR210621 200 1.722 ms - 660
+GET /images/reef3.jpg 200 1.057 ms - 45273
+GET /api/trips 200 6.682 ms - 2331
+GET /travel 200 9.789 ms - 4605
+GET /api/trips/HARB270314 200 1.322 ms - 428
+GET /images/reef3.jpg 200 0.152 ms - 45273
+GET /api/trips 200 1.774 ms - 2331
+GET /travel 200 5.587 ms - 4605
+GET / 200 0.830 ms - 4345
+GET /api/trips 200 1.894 ms - 2331
+GET /travel 200 5.534 ms - 4605
+GET /rooms.html 200 1.375 ms - 3460
+GET /meals.html 200 0.804 ms - 3429
+GET /news.html 200 0.209 ms - 4698
+GET /about.html 200 0.164 ms - 4286
+GET /contact.html 200 0.108 ms - 3073
+GET /api/trips 200 1.290 ms - 2331
+GET /travel/ 200 3.670 ms - 4605
+GET /css/style.css 200 0.623 ms - 10192
+GET / 200 1.780 ms - 4345
+GET /images/logo.png 200 0.321 ms - 10526
+GET / 200 0.895 ms - 4345
+GET /api/trips 200 2.500 ms - 2331
+GET /travel 200 5.556 ms - 4605
+GET /rooms.html 200 0.549 ms - 3460
+GET /meals.html 200 0.443 ms - 3429
+GET /news.html 200 0.267 ms - 4698
+GET /about.html 200 0.157 ms - 4286
+GET /contact.html 200 0.199 ms - 3073
+GET /api/trips/GALR210214 200 3.344 ms - 605
+GET /images/reef1.jpg 200 0.360 ms - 46505
+GET /api/trips 200 2.438 ms - 2331
+GET /travel 200 4.682 ms - 4605
+GET /api/trips/DAWR210315 200 4.011 ms - 641
+GET /images/reef2.jpg 200 0.255 ms - 45070
+GET /api/trips 200 1.216 ms - 2331
+GET /travel 200 3.032 ms - 4605
+GET /api/trips/CLAR210621 200 0.961 ms - 660
+GET /images/reef3.jpg 200 0.136 ms - 45273
+GET /api/trips 200 0.930 ms - 2331
+GET /travel 200 3.083 ms - 4605
+GET /api/trips/HARB270314 200 1.815 ms - 428
+GET /images/reef3.jpg 200 0.362 ms - 45273
+GET /api/trips 200 1.200 ms - 2331
+GET /travel 200 5.012 ms - 4605
+GET / 200 0.956 ms - 4345
+GET /api/trips 200 1.167 ms - 2331
+GET /travel 200 2.651 ms - 4605
+GET /rooms.html 200 0.133 ms - 3460
+GET /meals.html 200 0.176 ms - 3429
+GET /news.html 200 0.296 ms - 4698
+GET /about.html 200 0.122 ms - 4286
+GET /contact.html 200 0.100 ms - 3073
+✔ home and travel render through controllers, a single layout, and shared partials (305.023125ms)
+GET /index.html 200 0.966 ms - 4182
+GET /travel.html 200 0.233 ms - 3931
+GET /rooms.html 200 0.126 ms - 3460
+GET /meals.html 200 0.434 ms - 3429
+GET /news.html 200 0.404 ms - 4698
+GET /about.html 200 0.508 ms - 4286
+GET /contact.html 200 0.452 ms - 3073
+✔ every public page directs Travel navigation to the MVC route (8.059417ms)
+GET /css/style.css 200 0.371 ms - 10192
+GET / 200 0.865 ms - 4345
+GET /images/logo.png 200 0.133 ms - 10526
+GET /api/trips 200 2.183 ms - 2331
+GET /travel 200 3.943 ms - 4605
+GET /rooms.html 200 0.382 ms - 3460
+GET /meals.html 200 0.237 ms - 3429
+GET /news.html 200 0.516 ms - 4698
+GET /about.html 200 0.547 ms - 4286
+GET /contact.html 200 1.243 ms - 3073
+GET /images/sea-sound.jpg 200 4.114 ms - 55656
+GET /images/rooms.png 200 1.621 ms - 48262
+GET /images/dive-site.png 200 1.092 ms - 58387
+GET /images/food.png 200 3.767 ms - 58849
+GET /images/seafoods.jpg 200 4.941 ms - 48301
+GET /images/desserts.jpg 200 1.004 ms - 42893
+GET /images/buffet.jpg 200 0.498 ms - 48534
+GET /images/kayak.jpg 200 1.365 ms - 53502
+GET /images/first-class.jpg 200 7.526 ms - 34421
+GET /images/deluxe.jpg 200 3.603 ms - 51303
+GET /images/suite.jpg 200 5.710 ms - 32018
+GET /images/reef1.jpg 200 1.238 ms - 46505
+GET /images/reef2.jpg 200 0.538 ms - 45070
+GET /images/reef3.jpg 200 0.309 ms - 45273
+GET /images/bg-body.jpg 200 2.107 ms - 1951
+GET /images/bg-pattern.jpg 200 1.329 ms - 57554
+GET /images/bg-menu.png 200 7.020 ms - 1129
+GET /images/content-box.png 200 2.579 ms - 1548
+GET /images/bg-box.png 200 1.802 ms - 1485
+GET /images/bg-navigation.png 200 8.214 ms - 1479
+GET /images/bg-adbox.png 200 0.590 ms - 3171
+GET /images/bg-foodDetail.png 200 14.590 ms - 993
+GET /images/bg-foodInfos.png 200 2.205 ms - 932
+GET /images/btn-send.png 200 3.217 ms - 2369
+GET /images/icons.png 200 1.025 ms - 6190
+GET /images/searchbar.png 200 0.483 ms - 2045
+✔ all local HTML references, CSS images, and supplied image files load (221.299667ms)
+GET /missing-module-two-page.html 404 1.573 ms - 1144
+✔ an unknown page renders the HBS error view with HTTP 404 (2.366625ms)
+Mongoose disconnected
+✔ all fixture trips validate and cast start to Date (9.361709ms)
+✔ every trip field is required (4.438875ms)
+✔ invalid dates and negative or malformed prices are rejected (14.6105ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1877.439166

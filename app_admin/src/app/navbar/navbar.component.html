@@ -1,0 +1,14 @@
+<nav class="navbar navbar-dark bg-dark py-3" aria-label="Main navigation">
+  <div class="container-fluid px-4 gap-3">
+    <a class="navbar-brand fw-semibold" routerLink="/">Travlr Getaways Admin</a>
+    <div class="d-flex gap-3 align-items-center flex-wrap">
+      <a class="text-white" routerLink="/">Trips</a>
+      <a class="btn btn-outline-light btn-sm" href="http://localhost:3000/travel" target="_blank" rel="noopener">View customer website</a>
+      <ng-container *ngIf="auth.isLoggedIn(); else loggedOut">
+        <span class="text-light small">Signed in as {{ auth.getCurrentUser()?.name }}</span>
+        <button class="btn btn-light btn-sm" (click)="logout()">Log Out</button>
+      </ng-container>
+      <ng-template #loggedOut><a class="btn btn-light btn-sm" routerLink="/login">Log In</a></ng-template>
+    </div>
+  </div>
+</nav>
