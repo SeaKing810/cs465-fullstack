@@ -1,9 +1,9 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const mongoose = require('../app_server/models/db');
-const Trip = require('../app_server/models/travlr');
-const readTrips = require('../app_server/models/readTrips');
+const mongoose = require('../app_api/models/db');
+const Trip = require('../app_api/models/travlr');
+const readTrips = require('../app_api/models/readTrips');
 
 async function verify() {
   const expected = JSON.parse(await fs.readFile(path.join(__dirname, '..', 'data', 'trips.json'), 'utf8'));

@@ -10,16 +10,18 @@ let server;
 let baseUrl;
 
 before(async () => {
+  await require('../app_api/models/db').ready;
   server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
   baseUrl = `http://127.0.0.1:${server.address().port}`;
+  app.locals.apiBaseUrl = baseUrl;
 });
 
 after(async () => {
   await new Promise((resolve, reject) => {
     server.close(error => error ? reject(error) : resolve());
   });
-  const db = require('../app_server/models/db');
+  const db = require('../app_api/models/db');
   await db.ready;
   await db.disconnect();
 });

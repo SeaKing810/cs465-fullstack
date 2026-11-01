@@ -1,14 +1,12 @@
-# Travlr Getaways - Module Four
+# Travlr Getaways — Module Five
 
-CS 465: Full Stack Development I
+CS 465 Full Stack Development I | Sean McKenna
 
-This iteration adds a MongoDB database connection, a validated Mongoose trip model,
-and a repeatable seed script. The existing Express routes, Handlebars views, shared
-partials, and static assets from Module Three are preserved.
+The customer Travel page now obtains live MongoDB trip data through an Express REST API. API routes, controllers, and Mongoose models are separated under `app_api`; the MVC controller uses Node's native `fetch` and renders the JSON response through Handlebars.
 
-## Run the project
+## Install and run
 
-Use Node.js 22.12 or later and a running local MongoDB server.
+Use Node.js 22 or later and a running local MongoDB server.
 
 ```sh
 npm ci
@@ -16,67 +14,49 @@ npm run seed
 npm start
 ```
 
-Open http://localhost:3000 and http://localhost:3000/travel.
-The default database is `mongodb://127.0.0.1:27017/travlr`.
-Set `DB_HOST` to a different host and port, or set `MONGODB_URI` to a complete
-connection string. Keep credentials in the environment, outside source control.
+Open http://localhost:3000/travel. The default database is `mongodb://127.0.0.1:27017/travlr`. Set `MONGODB_URI` for a different connection, or `DB_HOST` for a host and port. `PORT` changes the web-server port. `API_BASE_URL` can override the server-side API origin; otherwise it uses the same port on 127.0.0.1. Keep credentials outside source control.
 
-`npm run seed` replaces the development `trips` collection with the fixtures in
-`data/trips.json`. It validates the full input before deleting existing trips.
-The dates and prices are fictional examples retained from the course guide.
-Do not run the seed command against a database containing records you need to keep.
+`npm run seed` validates `data/trips.json` and then REPLACES the development `trips` collection. Use only a disposable development database. The three fictional course records preserve the guide's dates, images, descriptions, and field types.
 
-## Module Four files
+## API endpoints
 
-| File | Purpose |
-| --- | --- |
-| `app_server/models/db.js` | Shared Mongoose connection, five-second connection timeout, error events, and graceful shutdown. |
-| `app_server/models/travlr.js` | Required trip fields, Date conversion, price validation, and indexes on code and name. |
-| `app_server/models/seed.js` | Reads JSON, validates records, replaces the development collection, inserts with Mongoose, and closes the connection. |
-| `data/trips.json` | Three complete sample trips, including the five fields introduced in Module Four. |
-| `app_server/models/readTrips.js` | Queries MongoDB using Mongoose and returns plain objects that serialize to JSON. |
-| `scripts/verify-database.js` | Compares stored data to the seed file, checks BSON field types and indexes, and verifies JSON output. |
+| Method | URL | Result |
+| --- | --- | --- |
+| GET | `/api/trips` | 200 with an array of all trips, or `[]` when empty. |
+| GET | `/api/trips/:tripCode` | 200 with a matching-trip array; 404 if no record matches; 400 for a malformed code. |
 
-The schema contains `code`, `name`, `length`, `start`, `resort`, `perPerson`,
-`image`, and `description`. All eight fields are required. `start` is a Date;
-other fields are strings, matching the guide. The collection is `travlr.trips`.
+Both endpoints query Mongoose with `find().exec()` and return JSON. Database errors return 500 with a generic message. Unknown API paths return JSON 404. Unsupported methods return 405 with `Allow: GET, HEAD, OPTIONS`; OPTIONS returns 204 and Express handles HEAD as GET without a body. This Module Five stage does not implement administrative writes or authentication.
 
-The application loads the connection module at startup and waits for the connection
-before listening. Database commands report failures and exit with a nonzero status.
-SIGINT, SIGTERM, and the nodemon restart signal close the database connection first.
+The MVC Travel controller checks the HTTP status and JSON-array shape, uses a 15-second timeout, and renders a friendly 502 page when its API request fails. An empty successful collection produces a no-trips message. No request-time trip data is read from `trips.json`. Seed descriptions contain trusted course HTML and use Handlebars triple braces; sanitize descriptions before accepting untrusted edits in a later stage.
 
-As in the Module Four guide, `/travel` still renders the JSON prototype from Module
-Three. Module Five introduces the REST endpoints and connects the customer view to
-those endpoints. This submission demonstrates database retrieval now through
-`readTrips.js` without changing that course sequence.
+## Project organization
 
-## Verify the work
+- `app_api/models/`: Mongoose connection, trip schema, seed utility, and data reader.
+- `app_api/controllers/trips.js`: collection and trip-code database queries.
+- `app_api/routes/index.js`: API methods, URLs, and JSON route errors.
+- `app_server/controllers/travel.js`: fetches the shared API for the customer page.
+- `app_server/views/travel.hbs`: loops through API results and links trip images to their individual API records.
+- `data/trips.json`: all eight required fields for the three sample trips.
+- `postman/CS465_Module5.postman_collection.json`: repeatable collection, individual-trip, and error checks.
+- `evidence/module5/`: actual Postman screenshots and automated test output.
+
+## Verification
 
 ```sh
 npm test
 npm run verify:db
-node app_server/models/readTrips.js
+npm run trips:json
 ```
 
-The final command writes only the JSON array to standard output; connection
-messages use standard error. To save the JSON response:
+`npm test` passed 15 tests on November 1, 2026. Integration tests use isolated temporary MongoDB databases and clean them up. They exercise all trips, individual records, invalid/missing codes, unknown routes, unsupported methods, live database changes reflected in HTML, empty results, API failure handling, and database-error JSON. Other checks cover schema validation, public routes, shared navigation, and assets. MongoDB must be running for these tests.
 
-```sh
-node app_server/models/readTrips.js > trips-from-mongodb.json
-```
-
-In MongoDB Compass, connect to `mongodb://127.0.0.1:27017/`, expand `travlr`,
-and open `trips`. An empty filter should show three documents. Inspect the eight
-fields, the Date type on `start`, and the `code_1` and `name_1` indexes.
-
-Evidence and the verification results are included in `evidence/`.
+Actual Postman checks confirmed GET `/api/trips` → 200, GET `/api/trips/GALR210214` → 200, GET `/api/trips/NOTFOUND` → 404, and GET `/api/trips/INVALID%21` → 400. The importable collection includes additional checks for all three sample codes. The saved screenshots are cropped only to the request and response area, with the pointer outside the capture.
 
 ## Course resources
 
-- SNHU, *CS 465 Full Stack Guide*, revised December 31, 2024, Module 4, pages 95-103.
-- Holmes, S., & Harber, C. (2019). *Getting MEAN with Mongo, Express, Angular, and Node* (2nd ed.), sections 5.1-5.4. Manning.
-- SNHU Module Four video transcripts: *Model*, *Database Operations*, and *Database Load*.
-- Mongoose documentation: https://mongoosejs.com/docs/index.html,
-  https://mongoosejs.com/docs/connections.html, and https://mongoosejs.com/docs/validation.html.
+- Southern New Hampshire University. (2024, December 31). *CS 465 Full Stack Guide*, Module 5, pages 104–117.
+- Holmes, S., & Harber, C. (2019). *Getting MEAN with Mongo, Express, Angular, and Node* (2nd ed.), chapters 6–7. Manning.
+- SNHU Module Five transcripts: *API Test*, *Refactoring the Website for APIs*, *Initial API*, *Expanding API*, and *APIs With Handlebars*.
+- MDN Web Docs. *Using the Fetch API*. https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
 
-The connection and shutdown logic uses current promise-based Mongoose methods.
+The guide's native-fetch workflow is used in place of the textbook's older request package, and Mongoose queries use the installed version's promise-based API.

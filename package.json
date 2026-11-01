@@ -5,8 +5,8 @@
   "scripts": {
     "start": "node ./bin/www",
     "test": "node --test",
-    "seed": "node ./app_server/models/seed.js",
-    "trips:json": "node ./app_server/models/readTrips.js",
+    "seed": "node ./app_api/models/seed.js",
+    "trips:json": "node ./app_api/models/readTrips.js",
     "verify:db": "node ./scripts/verify-database.js"
   },
   "dependencies": {
@@ -18,7 +18,7 @@
     "mongoose": "9.11.4",
     "morgan": "1.12.1"
   },
-  "description": "Travlr Getaways MongoDB models, validation, and database seeding for CS 465 Module Four.",
+  "description": "Travlr Getaways REST API and database-driven customer website for CS 465 Module Five.",
   "engines": {
     "node": ">=22"
   }

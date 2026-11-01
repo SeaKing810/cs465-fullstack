@@ -25,7 +25,7 @@ var server = http.createServer(app);
  * Listen on provided port, on all network interfaces.
  */
 
-require('../app_server/models/db').ready
+require('../app_api/models/db').ready
   .then(() => server.listen(port))
   .catch(async error => {
     console.error('Unable to start Travlr: ' + error.message);

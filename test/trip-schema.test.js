@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const Trip = require('../app_server/models/travlr');
+const Trip = require('../app_api/models/travlr');
 const trips = require('../data/trips.json');
 
 test('all three fixture trips validate and cast start to Date', async () => {
