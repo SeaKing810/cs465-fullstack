@@ -1,24 +1,17 @@
 const express = require('express');
 const router = express.Router();
-const tripsController = require('../controllers/trips');
-
-const methodNotAllowed = (req, res) => res
-  .set('Allow', 'GET, HEAD, OPTIONS')
-  .status(405)
-  .json({ message: 'Method not allowed. Use GET to retrieve trips.' });
-
-const options = (req, res) => res.set('Allow', 'GET, HEAD, OPTIONS').sendStatus(204);
+const trips = require('../controllers/trips');
+const methodNotAllowed = allow => (req, res) => res.set('Allow', allow)
+  .status(405).json({ message: 'Method not allowed for this endpoint.' });
+const options = allow => (req, res) => res.set('Allow', allow).status(204).end();
+const collectionMethods = 'GET, HEAD, POST, OPTIONS';
+const itemMethods = 'GET, HEAD, PUT, DELETE, OPTIONS';
 
 router.route('/trips')
-  .get(tripsController.tripsList)
-  .options(options)
-  .all(methodNotAllowed);
-
+  .get(trips.tripsList).post(trips.tripsAddTrip)
+  .options(options(collectionMethods)).all(methodNotAllowed(collectionMethods));
 router.route('/trips/:tripCode')
-  .get(tripsController.tripsFindByCode)
-  .options(options)
-  .all(methodNotAllowed);
-
+  .get(trips.tripsFindByCode).put(trips.tripsUpdateTrip).delete(trips.tripsDeleteTrip)
+  .options(options(itemMethods)).all(methodNotAllowed(itemMethods));
 router.use((req, res) => res.status(404).json({ message: 'API endpoint not found.' }));
-
 module.exports = router;

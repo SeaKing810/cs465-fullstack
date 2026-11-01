@@ -3,6 +3,8 @@ const { before, after, test } = require('node:test');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { once } = require('node:events');
+const databaseName = `travlr_m6_static_test_${process.pid}_${Date.now()}`;
+process.env.MONGODB_URI = `mongodb://${process.env.DB_HOST || '127.0.0.1:27017'}/${databaseName}`;
 const app = require('../app');
 
 const publicDir = path.join(__dirname, '..', 'public');
@@ -11,6 +13,9 @@ let baseUrl;
 
 before(async () => {
   await require('../app_api/models/db').ready;
+  const Trip = require('../app_api/models/travlr');
+  await Trip.init();
+  await Trip.insertMany(require('../data/trips.json'));
   server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
   baseUrl = `http://127.0.0.1:${server.address().port}`;
@@ -23,6 +28,7 @@ after(async () => {
   });
   const db = require('../app_api/models/db');
   await db.ready;
+  if (db.connection.name === databaseName) await db.connection.dropDatabase();
   await db.disconnect();
 });
 

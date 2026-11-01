@@ -75,3 +75,7 @@ typings/
 !.env.example
 coverage/
 *.zip
+
+# Angular generated output
+app_admin/.angular/
+app_admin/dist/

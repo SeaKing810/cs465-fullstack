@@ -1,0 +1,4 @@
+.trip-image { height: 150px; object-fit: cover; }
+.trip-facts { font-size: .88rem; }
+.trip-description { line-height: 1.45; }
+:host { display: block; height: 100%; }

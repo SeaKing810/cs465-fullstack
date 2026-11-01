@@ -1,0 +1,5 @@
+<div class="form-page mx-auto"><h1 class="h2">Edit Trip</h1>
+<p class="text-secondary mb-4">Update a package and save the changes. The trip code stays the same.</p>
+<p *ngIf="loading" role="status">Loading trip...</p>
+<div *ngIf="!loading && !trip" class="alert alert-danger" role="alert">{{ error }} <a routerLink="/">Return to trips</a></div>
+<app-trip-form *ngIf="trip" [trip]="trip" [editing]="true" [busy]="busy" [error]="error" (save)="saveTrip($event)" /></div>

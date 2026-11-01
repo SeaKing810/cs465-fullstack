@@ -1,4 +1,5 @@
 // The website consumes the shared API; only app_api accesses MongoDB.
+const sanitizeHtml = require('sanitize-html');
 const travel = async (req, res) => {
   const apiBase = req.app.locals.apiBaseUrl || process.env.API_BASE_URL ||
     `http://127.0.0.1:${process.env.PORT || '3000'}`;
@@ -16,7 +17,9 @@ const travel = async (req, res) => {
     if (!response.ok) throw new Error(`Trip API returned HTTP ${response.status}`);
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error('Trip API did not return an array');
-    trips = data;
+    trips = data.map(trip => ({ ...trip, description: sanitizeHtml(trip.description, {
+      allowedTags: ['p', 'br', 'strong', 'em', 'ul', 'ol', 'li'], allowedAttributes: {}
+    }) }));
     if (trips.length === 0) message = 'No trips are currently available.';
   } catch (error) {
     console.error(`Travel lookup failed: ${error.message}`);

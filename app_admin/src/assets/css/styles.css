@@ -1,0 +1,7 @@
+body { background: #f5f7fa; color: #1b2c3c; }
+.navbar { background: #173d4d !important; }
+.btn-primary { --bs-btn-bg: #176b78; --bs-btn-border-color: #176b78; --bs-btn-hover-bg: #12545e; --bs-btn-hover-border-color: #12545e; }
+.form-page { max-width: 800px; }
+.card { border-radius: .6rem; }
+.form-control:focus { border-color: #176b78; box-shadow: 0 0 0 .2rem #176b7826; }
+input[readonly] { background: #eef1f4; }

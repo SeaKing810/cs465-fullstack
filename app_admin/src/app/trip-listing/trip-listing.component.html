@@ -1,0 +1,21 @@
+<div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+  <div><h1 class="h2 mb-1">Trip management</h1><p class="text-secondary mb-0">Add and maintain Travlr Getaways travel packages.</p></div>
+  <a routerLink="/add-trip" class="btn btn-primary">Add Trip</a>
+</div>
+<div *ngIf="notice" class="alert alert-success py-2" role="status">{{ notice }}</div>
+<div *ngIf="error" class="alert alert-danger" role="alert">{{ error }} <button class="btn btn-sm btn-outline-danger ms-2" (click)="loadTrips()">Retry</button></div>
+<div *ngIf="pendingDelete" class="alert alert-warning" role="alert">
+  <p>Delete <strong>{{ pendingDelete.name }}</strong>? This removes the trip from the admin and customer websites.</p>
+  <button type="button" class="btn btn-danger btn-sm me-2" [disabled]="deleting" (click)="confirmDelete()">{{ deleting ? 'Deleting...' : 'Confirm Delete' }}</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="deleting" (click)="pendingDelete = null">Cancel</button>
+</div>
+<p *ngIf="loading" role="status">Loading trips...</p>
+<ng-container *ngIf="!loading && !error">
+  <p class="small text-secondary mb-3" role="status">{{ trips.length }} trips available</p>
+  <p *ngIf="!trips.length">No trips are currently available. Select Add Trip to create the first package.</p>
+  <div class="row g-3">
+    <div *ngFor="let trip of trips" class="col-12 col-md-6 col-xl-3">
+      <app-trip-card [trip]="trip" [highlighted]="trip.code === highlightedCode" (deleteRequested)="pendingDelete = $event" />
+    </div>
+  </div>
+</ng-container>

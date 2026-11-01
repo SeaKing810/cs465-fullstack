@@ -1,0 +1,37 @@
+CS 465 MODULE SIX — VERIFICATION
+November 1, 2026
+
+Automated checks
+- 22 Node tests passed: API, MongoDB persistence, validation, CORS, customer routes and schema.
+- 24 Angular tests passed in Chrome Headless: mock data, trip cards, listing, reactive form, service HTTP contracts, add/edit success and failure.
+- Angular production build completed. The default initial bundle warning is recorded in production-build.txt.
+
+Chrome end-user checks — localhost:4200
+PASS: initial listing displayed all three original database trips and local images.
+PASS: blank Add Trip submission stayed on the form and marked all required fields.
+PASS: added HARB270314 / Harbor Reef Escape / 1299.00 / 2027-03-14.
+PASS: four cards appeared with a success message (image 01).
+PASS: Edit Trip loaded all eight saved fields, including the date (image 02).
+PASS: updated the name to Harbor Reef Escape Plus, price to 1499.00 and date to 2027-03-21 (image 03).
+PASS: reloaded the list and directly opened /edit-trip/HARB270314; saved values persisted.
+PASS: customer-facing /travel displayed Harbor Reef Escape Plus from the same API/database.
+PASS: created temporary M6DELETE, canceled deletion and confirmed the card remained.
+PASS: confirmed deletion of M6DELETE; the card disappeared and the list returned to four trips.
+PASS: no warning or error entries were reported by the browser console during these flows.
+
+Postman desktop application — manual requests, local API
+POST /api/trips with temporary M6POSTMAN -> 201 Created.
+GET /api/trips/M6POSTMAN -> 200 OK, Postman Test Reef, price 999.00.
+PUT /api/trips/M6POSTMAN -> 200 OK, Postman Updated Reef, price 1099.00.
+GET /api/trips/M6POSTMAN -> 200 OK, updated name and price persisted, same _id.
+DELETE /api/trips/M6POSTMAN -> 204 No Content, empty body.
+GET /api/trips/M6POSTMAN -> 404 Not Found, message "Trip not found."
+
+Postman ran in its signed-out lightweight client. Requests were imported as cURL
+and sent in the desktop application. The accompanying JSON collection provides
+repeatable requests and assertions for a full Postman client. No Postman account
+or cloud workspace was required for the manual verification above.
+
+The screenshot files are authentic browser captures with no pointer or cursor overlay.
+The original three course trips were preserved. Temporary verification records
+were removed; the submitted seed reproduces the four final trips.

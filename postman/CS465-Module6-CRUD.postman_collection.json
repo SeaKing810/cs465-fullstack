@@ -1,0 +1,183 @@
+{
+  "info": {
+    "name": "CS 465 Module Six - Trip CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run in order against the local Module Six database. Creates, updates, and removes temporary M6POSTMAN only."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 GET trip listing",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/trips"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Includes submitted fourth trip', () => pm.expect(pm.response.json().some(t => t.code === 'HARB270314')).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 POST temporary trip",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"M6POSTMAN\",\n  \"name\": \"Postman Test Reef\",\n  \"length\": \"3 nights / 4 days\",\n  \"start\": \"2027-04-10\",\n  \"resort\": \"Test Resort\",\n  \"perPerson\": \"999.00\",\n  \"image\": \"reef2.jpg\",\n  \"description\": \"<p>A temporary package for API verification.</p>\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('Created trip code', () => pm.expect(pm.response.json().code).to.eql('M6POSTMAN'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 GET created trip",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/trips/M6POSTMAN"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Original price', () => pm.expect(pm.response.json()[0].perPerson).to.eql('999.00'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 PUT updated trip",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/M6POSTMAN",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"M6POSTMAN\",\n  \"name\": \"Postman Updated Reef\",\n  \"length\": \"3 nights / 4 days\",\n  \"start\": \"2027-04-10\",\n  \"resort\": \"Test Resort\",\n  \"perPerson\": \"1099.00\",\n  \"image\": \"reef2.jpg\",\n  \"description\": \"<p>A temporary package for API verification.</p>\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Updated response', () => pm.expect(pm.response.json().name).to.eql('Postman Updated Reef'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 GET persisted update",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/trips/M6POSTMAN"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Persisted price', () => pm.expect(pm.response.json()[0].perPerson).to.eql('1099.00'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 DELETE temporary trip",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/trips/M6POSTMAN"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+              "pm.test('Empty response', () => pm.expect(pm.response.text()).to.eql(''));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 GET removed trip",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/trips/M6POSTMAN"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('Not found message', () => pm.expect(pm.response.json().message).to.eql('Trip not found.'));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

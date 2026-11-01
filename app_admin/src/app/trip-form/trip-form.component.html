@@ -1,0 +1,49 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="card shadow-sm p-4">
+<p class="small text-secondary">All fields are required.</p>
+<div *ngIf="error" class="alert alert-danger" role="alert">{{ error }}</div>
+<div *ngIf="submitted && form.invalid" class="alert alert-danger" role="alert">Please correct the highlighted fields before saving.</div>
+<fieldset [disabled]="busy"><div class="row g-3">
+<div class="col-12 col-md-6">
+<label for="code" class="form-label">Trip code</label>
+<input id="code" type="text" formControlName="code" class="form-control" [class.is-invalid]="invalid('code')" [attr.aria-invalid]="invalid('code')" aria-describedby="code-help" [readOnly]="editing">
+<div id="code-help" class="form-text">Use letters, numbers, underscores, or hyphens.</div>
+</div>
+<div class="col-12 col-md-6">
+<label for="name" class="form-label">Trip name</label>
+<input id="name" type="text" formControlName="name" class="form-control" [class.is-invalid]="invalid('name')" [attr.aria-invalid]="invalid('name')" aria-describedby="name-help">
+<div id="name-help" class="invalid-feedback">Enter a trip name.</div>
+</div>
+<div class="col-12 col-md-6">
+<label for="length" class="form-label">Length</label>
+<input id="length" type="text" formControlName="length" class="form-control" [class.is-invalid]="invalid('length')" [attr.aria-invalid]="invalid('length')" aria-describedby="length-help">
+<div id="length-help" class="invalid-feedback">Enter the number of nights and days.</div>
+</div>
+<div class="col-12 col-md-6">
+<label for="start" class="form-label">Start date</label>
+<input id="start" type="date" formControlName="start" class="form-control" [class.is-invalid]="invalid('start')" [attr.aria-invalid]="invalid('start')" aria-describedby="start-help">
+<div id="start-help" class="invalid-feedback">Select a start date.</div>
+</div>
+<div class="col-12 col-md-6">
+<label for="resort" class="form-label">Resort</label>
+<input id="resort" type="text" formControlName="resort" class="form-control" [class.is-invalid]="invalid('resort')" [attr.aria-invalid]="invalid('resort')" aria-describedby="resort-help">
+<div id="resort-help" class="invalid-feedback">Enter a resort.</div>
+</div>
+<div class="col-12 col-md-6">
+<label for="perPerson" class="form-label">Price per person USD</label>
+<input id="perPerson" type="text" formControlName="perPerson" class="form-control" [class.is-invalid]="invalid('perPerson')" [attr.aria-invalid]="invalid('perPerson')" aria-describedby="perPerson-help" inputmode="decimal">
+<div id="perPerson-help" class="invalid-feedback">Enter a nonnegative amount, such as 1299.00.</div>
+</div>
+<div class="col-12 col-md-6">
+<label for="image" class="form-label">Image filename</label>
+<input id="image" type="text" formControlName="image" class="form-control" [class.is-invalid]="invalid('image')" [attr.aria-invalid]="invalid('image')" aria-describedby="image-help">
+<div id="image-help" class="invalid-feedback">Use a local image filename such as reef1.jpg.</div>
+</div>
+<div class="col-12">
+<label for="description" class="form-label">Description</label>
+<textarea id="description" rows="3" formControlName="description" class="form-control" [class.is-invalid]="invalid('description')" [attr.aria-invalid]="invalid('description')" aria-describedby="description-help"></textarea>
+<div id="description-help" class="form-text">Describe the package. Paragraphs and basic emphasis are supported.</div>
+</div></div>
+<div class="d-flex gap-2 mt-4">
+<button type="submit" class="btn btn-primary" [disabled]="busy">{{ busy ? 'Saving...' : (editing ? 'Save Changes' : 'Save Trip') }}</button>
+<a class="btn btn-outline-secondary" routerLink="/" [class.disabled]="busy">Cancel</a>
+</div></fieldset></form>

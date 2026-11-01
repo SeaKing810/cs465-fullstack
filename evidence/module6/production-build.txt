@@ -1,0 +1,20 @@
+
+> travlr-admin@0.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files   | Names         |  Raw size | Estimated transfer size
+main-M3OEWLSH.js      | main          | 312.16 kB |                83.14 kB
+styles-FMGDG3R5.css   | styles        | 231.22 kB |                22.53 kB
+polyfills-5CFQRCPP.js | polyfills     |  34.59 kB |                11.33 kB
+
+                      | Initial total | 577.97 kB |               117.00 kB
+
+Application bundle generation complete. [2.379 seconds] - 2026-11-01T16:44:25.295Z
+
+▲ [WARNING] bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 77.97 kB with a total of 577.97 kB.
+
+
+Output location: /private/tmp/cs465-m6/app_admin/dist/travlr-admin
+

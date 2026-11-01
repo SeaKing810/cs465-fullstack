@@ -26,7 +26,7 @@ var server = http.createServer(app);
  */
 
 require('../app_api/models/db').ready
-  .then(() => server.listen(port))
+  .then(() => server.listen(port, process.env.HOST || '127.0.0.1'))
   .catch(async error => {
     console.error('Unable to start Travlr: ' + error.message);
     await require('mongoose').disconnect();

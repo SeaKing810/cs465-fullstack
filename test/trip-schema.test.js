@@ -3,8 +3,8 @@ const { test } = require('node:test');
 const Trip = require('../app_api/models/travlr');
 const trips = require('../data/trips.json');
 
-test('all three fixture trips validate and cast start to Date', async () => {
-  assert.equal(trips.length, 3);
+test('all fixture trips validate and cast start to Date', async () => {
+  assert.equal(trips.length, 4);
   for (const trip of trips) {
     const document = new Trip(trip);
     await document.validate();

@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const readline = require('node:readline');
 
 const host = process.env.DB_HOST || '127.0.0.1:27017';
-const dbURI = process.env.MONGODB_URI || `mongodb://${host}/travlr`;
+const dbURI = process.env.MONGODB_URI || `mongodb://${host}/travlr_module6`;
 
 // Keep diagnostic messages on stderr so retrieval scripts can output valid JSON.
 mongoose.connection.on('connected', () => {

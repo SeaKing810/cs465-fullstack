@@ -20,6 +20,17 @@ app.locals.layout = 'layouts/layout';
 handlebars.registerPartials(path.join(__dirname, 'app_server', 'views', 'partials'));
 
 app.use(logger('dev'));
+// Apply CORS before parsing and routing so errors also reach the Angular client.
+app.use('/api', (req, res, next) => {
+  const origin = req.get('Origin');
+  if (['http://localhost:4200', 'http://127.0.0.1:4200'].includes(origin)) {
+    res.set('Access-Control-Allow-Origin', origin);
+    res.vary('Origin');
+    res.set('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+    res.set('Access-Control-Allow-Methods', 'GET, HEAD, POST, PUT, DELETE, OPTIONS');
+  }
+  next();
+});
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
@@ -42,7 +53,7 @@ app.use(function(err, req, res, next) {
   if (/^\/api(?:\/|$)/i.test(req.path)) {
     const status = err.status || 500;
     return res.status(status).json({
-      message: status >= 500 ? 'Unable to retrieve trip data.' : err.message
+      message: status >= 500 ? 'Unable to process trip data.' : err.message
     });
   }
   // set locals, only providing error in development

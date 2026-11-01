@@ -1,0 +1,51 @@
+
+> travlr@0.0.0 verify:db
+> node ./scripts/verify-database.js
+
+Mongoose connected to database travlr_module6
+{
+  "result": "PASS",
+  "database": "travlr_module6",
+  "collection": "trips",
+  "count": 4,
+  "codes": [
+    "CLAR210621",
+    "DAWR210315",
+    "GALR210214",
+    "HARB270314"
+  ],
+  "checks": [
+    "All seed fields match",
+    "BSON Date and ObjectId types",
+    "Required schema validation",
+    "JSON serialization and ISO dates",
+    "code and name indexes"
+  ],
+  "types": [
+    {
+      "_id": "6ae76cade9cdbca04d90fa1f",
+      "code": "GALR210214",
+      "startType": "date",
+      "priceType": "string"
+    },
+    {
+      "_id": "6ae76cade9cdbca04d90fa20",
+      "code": "DAWR210315",
+      "startType": "date",
+      "priceType": "string"
+    },
+    {
+      "_id": "6ae76cade9cdbca04d90fa21",
+      "code": "CLAR210621",
+      "startType": "date",
+      "priceType": "string"
+    },
+    {
+      "_id": "6ae76cda2e114654c327aa6b",
+      "code": "HARB270314",
+      "startType": "date",
+      "priceType": "string"
+    }
+  ]
+}
+Mongoose disconnected
